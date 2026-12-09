@@ -2,6 +2,9 @@ const express = require('express');
 const router = express.Router();
 
 const RatingController = require('../controllers/RatingController');
+const authMiddleware = require('../middlewares/authMiddleware');
+
+router.use(authMiddleware);
 
 router.get('/', RatingController.getRatings);
 router.post('/', RatingController.createRating);

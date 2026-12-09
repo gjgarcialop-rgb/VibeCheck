@@ -5,14 +5,14 @@ async function createRating(userId, classId, lesson, engagement, overall, feedba
         `INSERT INTO ratings
          (user_id, class_id, lesson_rating, engagement_rating, overall_rating, feedback)
          VALUES ($1, $2, $3, $4, $5, $6)
-         RETURNING *`,
+         RETURNING id, class_id, lesson_rating, engagement_rating, overall_rating, feedback, created_at`,
         [userId, classId, lesson, engagement, overall, feedback]
     );
 
     return result.rows[0];
 }
 
-async function getAllRatings() {
+async function getAllRatings(userId) {
     const result = await pool.query(
     `SELECT
             ratings.id,
@@ -22,10 +22,12 @@ async function getAllRatings() {
             ratings.overall_rating,
             ratings.feedback,
             ratings.created_at,
-            classes.class_name
+            classes.class_name,
+            (ratings.user_id = $1) AS is_own 
          FROM ratings
          JOIN classes ON ratings.class_id = classes.id
          ORDER BY ratings.created_at DESC`
+         [userId]
     );
 
     return result.rows;
@@ -39,7 +41,7 @@ async function updateRating(id, userId, lesson, engagement, overall, feedback) {
              overall_rating = $3,
              feedback = $4
          WHERE id = $5 AND user_id = $6
-         RETURNING *`,
+         RETURNING id, class_id, lesson_rating, engagement_rating, overall_rating, feedback, created_at`,
         [lesson, engagement, overall, feedback, id, userId]
     )
     return result.rows[0];

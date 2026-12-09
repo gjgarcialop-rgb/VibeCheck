@@ -1,226 +1,225 @@
-
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f3f4f8;
-    color: #333;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f8;
+  color: #333;
 }
 
 button {
-    cursor: pointer;
-    font-family: Arial, sans-serif;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
 }
 
 .app {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
 .auth-card {
-    background: white;
-    width: 100%;
-    max-width: 420px;
-    padding: 35px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 .auth-card h1 {
-    text-align: center;
-    color: #5546a5;
-    margin-bottom: 5px;
+  text-align: center;
+  color: #5546a5;
+  margin-bottom: 5px;
 }
 
 .subtitle {
-    text-align: center;
-    color: #777;
-    margin-bottom: 30px;
+  text-align: center;
+  color: #777;
+  margin-bottom: 30px;
 }
 
 .auth-card h2 {
-    text-align: center;
-    margin-bottom: 20px;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 input,
 select,
 textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-    font-family: Arial, sans-serif;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
 }
 
 textarea {
-    min-height: 100px;
-    resize: vertical;
+  min-height: 100px;
+  resize: vertical;
 }
 
 form button {
-    padding: 13px;
-    background: #5546a5;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
+  padding: 13px;
+  background: #5546a5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
 }
 
 form button:hover {
-    background: #423582;
+  background: #423582;
 }
 
 .message {
-    text-align: center;
-    color: #5546a5;
-    margin-top: 15px;
+  text-align: center;
+  color: #5546a5;
+  margin-top: 15px;
 }
 
 .switch {
-    text-align: center;
-    margin-top: 25px;
-    color: #666;
+  text-align: center;
+  margin-top: 25px;
+  color: #666;
 }
 
 .switch-button {
-    border: none;
-    background: none;
-    color: #5546a5;
-    font-weight: bold;
-    margin-left: 5px;
+  border: none;
+  background: none;
+  color: #5546a5;
+  font-weight: bold;
+  margin-left: 5px;
 }
 
 .dashboard {
-    min-height: 100vh;
+  min-height: 100vh;
 }
 
 .dashboard-header {
-    background: white;
-    padding: 20px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  background: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .dashboard-header h1 {
-    color: #5546a5;
-    margin: 0;
+  color: #5546a5;
+  margin: 0;
 }
 
 .dashboard-header p {
-    margin-bottom: 0;
-    color: #777;
+  margin-bottom: 0;
+  color: #777;
 }
 
 .logout-button {
-    padding: 10px 18px;
-    background: #5546a5;
-    color: white;
-    border: none;
-    border-radius: 6px;
+  padding: 10px 18px;
+  background: #5546a5;
+  color: white;
+  border: none;
+  border-radius: 6px;
 }
 
 .dashboard-content {
-    max-width: 850px;
-    margin: 30px auto;
-    padding: 0 20px;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 0 20px;
 }
 
 .advice-card,
 .rating-card,
 .ratings-list {
-    background: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
 }
 
 .advice-card {
-    border-left: 5px solid #5546a5;
+  border-left: 5px solid #5546a5;
 }
 
 .advice-card h2,
 .rating-card h2,
 .ratings-list h2 {
-    margin-top: 0;
-    color: #5546a5;
+  margin-top: 0;
+  color: #5546a5;
 }
 
 .rating-card label {
-    font-weight: bold;
-    margin-top: 5px;
+  font-weight: bold;
+  margin-top: 5px;
 }
 
 .rating-item {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    margin-top: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 15px;
 }
 
 .rating-item h3 {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .rating-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
 }
 
 .rating-actions button,
 .cancel-button {
-    padding: 9px 16px;
-    border: none;
-    border-radius: 6px;
-    background: #5546a5;
-    color: white;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #5546a5;
+  color: white;
 }
 
 .rating-actions button:hover {
-    background: #423582;
+  background: #423582;
 }
 
 .cancel-button {
-    background: #777;
+  background: #777;
 }
 
 .cancel-button:hover {
-    background: #555;
+  background: #555;
 }
 
 @media (max-width: 600px) {
-    .dashboard-header {
-        padding: 15px 20px;
-    }
+  .dashboard-header {
+    padding: 15px 20px;
+  }
 
-    .dashboard-content {
-        margin-top: 20px;
-    }
+  .dashboard-content {
+    margin-top: 20px;
+  }
 
-    .auth-card {
-        padding: 25px 20px;
-    }
+  .auth-card {
+    padding: 25px 20px;
+  }
 
-    .advice-card,
-    .rating-card,
-    .ratings-list {
-        padding: 20px;
-    }
+  .advice-card,
+  .rating-card,
+  .ratings-list {
+    padding: 20px;
+  }
 }

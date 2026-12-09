@@ -44,7 +44,10 @@ function Login({ onLogin }) {
                 setIsRegistering(false);
                 setPassword('');
             } else {
-                onLogin(data.user);
+                onLogin({
+                    ...data.user,
+                    token: data.token
+                });
             }
         } catch (error) {
             setMessage('Could not connect to the server');

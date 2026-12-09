@@ -19,13 +19,22 @@ function Dashboard({ currentUser, onLogout }) {
         loadDashboard();
     }, []);
 
+    function getAuthHeaders() {
+        return {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${currentUser.token}`
+        };
+    }
+
     async function loadDashboard() {
         try {
             const [classResponse, ratingResponse, adviceResponse] =
                 await Promise.all([
                     fetch('http://localhost:3000/api/classes'),
-                    fetch('http://localhost:3000/api/ratings'),
-                    fetch('http://localhost:3000/api/advices')
+                    fetch('http://localhost:3000/api/ratings', {
+                        headers: getAuthHeaders()
+                    }),
+                    fetch('http://localhost:3000/api/advice')
                 ]);
 
             if (!classResponse.ok || !ratingResponse.ok || !adviceResponse.ok) {
@@ -67,11 +76,8 @@ function Dashboard({ currentUser, onLogout }) {
         try {
             const response = await fetch(endpoint, {
                 method: isEditing ? 'PUT' : 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
+                headers: getAuthHeaders(),
                 body: JSON.stringify({
-                    userId: currentUser.id,
                     classId: Number(classId),
                     lesson: Number(lesson),
                     engagement: Number(engagement),
@@ -126,12 +132,7 @@ function Dashboard({ currentUser, onLogout }) {
                 `http://localhost:3000/api/ratings/${id}`,
                 {
                     method: 'DELETE',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        userId: currentUser.id
-                    })
+                    headers: getAuthHeaders()
                 }
             );
 
@@ -255,15 +256,17 @@ function Dashboard({ currentUser, onLogout }) {
                                     <p>{rating.feedback}</p>
                                 )}
 
-                                <div className="rating-actions">
-                                    <button onClick={() => editRating(rating)}>
-                                        Edit
-                                    </button>
+                                {rating.is_own && (
+                                    <div className="rating-actions">
+                                        <button onClick={() => editRating(rating)}>
+                                            Edit
+                                        </button>
 
-                                    <button onClick={() => deleteRating(rating.id)}>
-                                        Delete
-                                    </button>
-                                </div>
+                                        <button onClick={() => deleteRating(rating.id)}>
+                                            Delete
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                         ))
                     )}

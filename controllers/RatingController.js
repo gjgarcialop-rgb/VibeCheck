@@ -1,8 +1,9 @@
+
 const RatingModel = require('../models/RatingModel');
 
 async function getRatings(req, res) {
     try {
-        const ratings = await RatingModel.getAllRatings();
+        const ratings = await RatingModel.getAllRatings(req.user.id);
 
         res.status(200).json(ratings);
     } catch (error) {
@@ -13,13 +14,31 @@ async function getRatings(req, res) {
 }
 
 async function createRating(req, res) {
-   try {
-        const {
-            userId, classId, lesson, engagement, overall, feedback
-        } = req.body;
+    try {
+        const { classId, lesson, engagement, overall, feedback } = req.body;
+
+        if (
+            !classId ||
+            !Number.isInteger(Number(classId)) ||
+            ![lesson, engagement, overall].every(
+                (value) =>
+                    Number.isInteger(Number(value)) &&
+                    Number(value) >= 1 &&
+                    Number(value) <= 5
+            )
+        ) {
+            return res.status(400).json({
+                error: 'Please provide a class and ratings between 1 and 5'
+            });
+        }
 
         const rating = await RatingModel.createRating(
-            userId, classId, lesson, engagement, overall, feedback
+            req.user.id,
+            Number(classId),
+            Number(lesson),
+            Number(engagement),
+            Number(overall),
+            feedback || ''
         );
 
         res.status(201).json(rating);
@@ -32,15 +51,33 @@ async function createRating(req, res) {
 
 async function updateRating(req, res) {
     try {
-        const { lesson, engagement, overall, feedback, userId } = req.body;
+        const { lesson, engagement, overall, feedback } = req.body;
+
+        if (
+            ![lesson, engagement, overall].every(
+                (value) =>
+                    Number.isInteger(Number(value)) &&
+                    Number(value) >= 1 &&
+                    Number(value) <= 5
+            )
+        ) {
+            return res.status(400).json({
+                error: 'Ratings must be between 1 and 5'
+            });
+        }
 
         const rating = await RatingModel.updateRating(
-            req.params.id, userId, lesson, engagement, overall, feedback
+            req.params.id,
+            req.user.id,
+            Number(lesson),
+            Number(engagement),
+            Number(overall),
+            feedback || ''
         );
 
         if (!rating) {
             return res.status(404).json({
-                error: 'Rating not found'
+                error: 'Rating not found or you do not own this rating'
             });
         }
 
@@ -56,12 +93,12 @@ async function deleteRating(req, res) {
     try {
         const rating = await RatingModel.deleteRating(
             req.params.id,
-            req.body.userId
+            req.user.id
         );
 
         if (!rating) {
             return res.status(404).json({
-                error: 'Rating not found'
+                error: 'Rating not found or you do not own this rating'
             });
         }
 
