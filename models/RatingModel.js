@@ -14,7 +14,15 @@ async function createRating(userId, classId, lesson, engagement, overall, feedba
 
 async function getAllRatings() {
     const result = await pool.query(
-     `SELECT ratings.*, classes.class_name
+    `SELECT
+            ratings.id,
+            ratings.class_id,
+            ratings.lesson_rating,
+            ratings.engagement_rating,
+            ratings.overall_rating,
+            ratings.feedback,
+            ratings.created_at,
+            classes.class_name
          FROM ratings
          JOIN classes ON ratings.class_id = classes.id
          ORDER BY ratings.created_at DESC`
