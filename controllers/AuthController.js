@@ -1,23 +1,7 @@
-const crypto = require('crypto');
+
 const UserModel = require('../models/UserModel');
 const SessionModel = require('../models/SessionModel');
-const { hashPassword, verifyPassword } = require('../utils/password');
-
-async function register(req, res) {
-    try {
-        const { username, email, password } = req.body;
-
-        if (!username || !email || !password) {
-            return res.status(400).json({
-                error: 'Username, email, and password are required'
-            });
-        }
-    } catch (error) {
-        res.status(500).json({
-            error: 'Registration failed'
-        });
-    }
-}
+const crypto = require('crypto');
 const { promisify } = require('util');
 
 const scrypt = promisify(crypto.scrypt);
@@ -76,6 +60,8 @@ async function register(req, res) {
 
         res.status(201).json(user);
     } catch (error) {
+        console.error('Registration error:', error);
+
         res.status(500).json({
             error: 'Registration failed'
         });
@@ -140,6 +126,8 @@ async function login(req, res) {
             }
         });
     } catch (error) {
+        console.error('Login error:', error);
+
         res.status(500).json({
             error: 'Login failed'
         });
@@ -154,6 +142,8 @@ async function logout(req, res) {
             message: 'Logout successful'
         });
     } catch (error) {
+        console.error('Logout error:', error);
+
         res.status(500).json({
             error: 'Logout failed'
         });

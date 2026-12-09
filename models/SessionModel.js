@@ -10,7 +10,7 @@ async function createSession(userId, tokenHash, expiresAt) {
 
 async function getSession(tokenHash) {
     const result = await pool.query(
-         `SELECT users.id, users.username, users.email
+        `SELECT users.id, users.username, users.email
          FROM sessions
          JOIN users ON sessions.user_id = users.id
          WHERE sessions.token_hash = $1
@@ -18,14 +18,13 @@ async function getSession(tokenHash) {
         [tokenHash]
     );
     return result.rows[0];
+}
 
-
-    async function deleteSession(tokenHash) {
-        await pool.query(
-            `DELETE FROM sessions WHERE token_hash = $1`,
-            [tokenHash]
-        );
-    }
+async function deleteSession(tokenHash) {
+    await pool.query(
+        `DELETE FROM sessions WHERE token_hash = $1`,
+        [tokenHash]
+    );
 }
 
 module.exports = {

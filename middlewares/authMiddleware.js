@@ -1,41 +1,33 @@
-
 const crypto = require('crypto');
 const SessionModel = require('../models/SessionModel');
 
 async function authMiddleware(req, res, next) {
+    const authorization = req.get('authorization');
+    const token = authorization && authorization.startsWith('Bearer ')
+        ? authorization.slice('Bearer '.length)
+        : '';
+
+    if (!token) {
+        return res.status(401).json({
+            error: 'Authentication required'
+        });
+    }
+
     try {
-        const authorization = req.headers.authorization;
-
-        if (!authorization || !authorization.startsWith('Bearer ')) {
-            return res.status(401).json({
-                error: 'Please log in first'
-            });
-        }
-
-        const token = authorization.split(' ')[1];
-
-        if (!token) {
-            return res.status(401).json({
-                error: 'Invalid session'
-            });
-        }
-
         const tokenHash = crypto
             .createHash('sha256')
             .update(token)
             .digest('hex');
-
         const user = await SessionModel.getSession(tokenHash);
 
         if (!user) {
             return res.status(401).json({
-                error: 'Session expired or invalid'
+                error: 'Invalid or expired session'
             });
         }
 
-        req.user = user;
         req.tokenHash = tokenHash;
-
+        req.user = user;
         next();
     } catch (error) {
         res.status(500).json({
