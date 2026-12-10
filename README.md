@@ -152,7 +152,7 @@ Open the frontend URL printed by Vite, usually `http://localhost:5173`. The API 
 The root project and `client/` are separate npm projects, so install dependencies in both locations.
 
 ## Deployed Application
-Live Application URL:
+Live Application URL: https://vibecheck-1-xen9.onrender.com/
 
 
 ## API routes
