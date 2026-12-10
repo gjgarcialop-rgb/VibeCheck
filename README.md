@@ -1,6 +1,7 @@
 # VibeCheck
 
-VibeCheck is a classroom feedback app with separate student and teacher experiences. Students can rate classes and manage their own submissions. Teachers can review submitted feedback.
+VibeCheck is a student-teacher classroom feedback platform designed to help teachers better understand their students' classroom experiences.
+The application allows students to log in, select a class, and submit feedback about their lessons, engagement, and overall classroom experience. Students can also leave optional anonymous comments. Teachers can log in to a separate dashboard to review classroom ratings and feedback and filter responses by class
 
 ## How it works
 
@@ -10,6 +11,50 @@ When a user signs in, the app uses the account role returned by the API to show 
 
 - **Students** can submit, edit, and delete their own class ratings.
 - **Teachers** can view and filter classroom feedback.
+
+## Setup Instructions
+
+1. Clone the repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd VibeCheck
+
+2. Install backend dependencies
+
+npm install
+
+3. Configure environment variables
+
+Create a .env file in the main project folder.
+
+Add Neon PostgreSQL connection string and port:
+
+DATABASE_URL=YOUR_NEON_DATABASE_CONNECTION_STRING
+PORT=3000
+
+
+4. Start the backend
+
+run: node server.js
+
+The backend should run on:
+
+http://localhost:3000
+
+5. Install frontend dependencies
+
+Open another terminal and navigate to the client folder:
+
+cd client
+npm install
+
+6. Start the frontend
+
+npm run dev
+
+Open the local URL provided by Vite, usually:
+
+http://localhost:5173
 
 ## Project layout
 
@@ -27,6 +72,44 @@ models/               Runs database queries
 routes/               Maps API URLs to controller functions
 server.js             Configures and starts the Express API
 ```
+
+## Technologies Used
+
+Frontend
+
+1. React.js
+
+2. JavaScript
+
+3. HTML
+
+4. CSS
+
+5. Vite
+
+React.js was used to build the user interface. It allows the application to be divided into reusable components and pages, including the login page, student dashboard, teacher dashboard, and rating selector.
+
+Backend
+
+1. Node.js
+
+2. Express.js
+
+3. JavaScript
+
+Node.js and Express.js were used to create the backend API. The backend handles authentication, classroom information, student ratings, feedback, and communication with the database.
+
+Database
+
+1. Neon Database
+
+PostgreSQL stores user accounts, login sessions, classroom information, and student ratings. Neon provides the hosted PostgreSQL database used by the application.
+
+An External API we used was Advice Slip API
+
+VibeCheck uses the Advice Slip API to retrieve a daily advice message that is displayed on the dashboard.
+
+
 
 ## Requirements
 
@@ -68,6 +151,10 @@ Open the frontend URL printed by Vite, usually `http://localhost:5173`. The API 
 
 The root project and `client/` are separate npm projects, so install dependencies in both locations.
 
+## Deployed Application
+Live Application URL:
+
+
 ## API routes
 
 | Method | Route | Purpose |
@@ -93,19 +180,34 @@ npm run build
 ```
 
 
-# React + Vite
+## Design choice
+I chose React.js for the frontend since its easier to organize the application and manage information that changes as users interact with the website.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+For the backend, I chose node.js with Express.js because it provides a direct way to create API routes and handle request from the frontend. I organized the backend into routes, controllers, models, and middleware to separate responsibilities and make the code easier to maintain.
 
-Currently, two official plugins are available:
+PostgreSQL was selected as the database because the application needs to store information about users, classes, sessions, and rating. Using separate table allows the application to connect students with their submitted classroom feedback.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Challenges
+One of the main challenges was connecting the React frontend to the express backend and making sure info was stored and retireved from the Neon databse
 
-## React Compiler
+I worked through this challenge by organizing the backend into separate files to spot the issue.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Learning Outcome
+through this project, I gained a better understanding of how frontend and backend applications communicate with each other. 
 
-## Expanding the ESLint configuration
+I learned a lot through creating API routes using express and connecting my application to Neon.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Future Work
+If I had more time I would have expanded VibeCheck into a complete weekly classroom check in system.
+
+Some improvements I would consider is
+
+1. Allowing students to submit a new check in each week
+
+2. Showing teachers weekly rating trends and classroom engagement changes
+
+3. Adding charts to help teacher understand studnet feed back
+
+4. Allowing teachers to respond to classroom feedback.
+
+

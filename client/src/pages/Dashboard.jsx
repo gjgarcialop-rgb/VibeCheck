@@ -172,7 +172,7 @@ function Dashboard({ currentUser, onLogout }) {
             <header className="dashboard-header">
                 <div>
                     <h1>VibeCheck</h1>
-                    <p>Welcome, {currentUser.username}!</p>
+                    <p>Welcome {currentUser.username}! Write a daily/weekly check in or rating for your classes!</p>
                 </div>
 
                 <button className="logout-button" onClick={onLogout}>

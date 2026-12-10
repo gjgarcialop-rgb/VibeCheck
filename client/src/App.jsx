@@ -2,14 +2,12 @@
 import { useState } from 'react';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
-import './App.css';
 import TeacherDashboard from './pages/TeacherDashboard';
+import './App.css';
 
-// Keeps the signed-in user and shows the dashboard that matches their role.
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
 
-  // End the server session, then return to the login screen.
   async function logout() {
     try {
       await fetch('http://localhost:3000/api/auth/logout', {
@@ -25,25 +23,22 @@ function App() {
     setCurrentUser(null);
   }
 
-  if (!currentUser) {
-    return <Login onLogin={setCurrentUser} />;
-  }
-
-  // Teachers review class feedback; students submit and manage their ratings.
-  if (currentUser.role === 'teacher') {
-    return (
-      <TeacherDashboard
-        currentUser={currentUser}
-        onLogout={logout}
-      />
-    );
-  }
-
   return (
-    <Dashboard
-      currentUser={currentUser}
-      onLogout={logout}
-    />
+    <>
+      {!currentUser ? (
+        <Login onLogin={setCurrentUser} />
+      ) : currentUser.role === 'teacher' ? (
+        <TeacherDashboard
+          currentUser={currentUser}
+          onLogout={logout}
+        />
+      ) : (
+        <Dashboard
+          currentUser={currentUser}
+          onLogout={logout}
+        />
+      )}
+    </>
   );
 }
 
