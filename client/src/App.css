@@ -1,225 +1,212 @@
-* {
-  box-sizing: border-box;
-}
 
+/* General Layout */
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f4f8;
-  color: #333;
-}
-
-button {
-  cursor: pointer;
-  font-family: Arial, sans-serif;
-}
-
-.app {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.auth-card {
-  background: white;
-  width: 100%;
-  max-width: 420px;
-  padding: 35px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-}
-
-.auth-card h1 {
-  text-align: center;
-  color: #5546a5;
-  margin-bottom: 5px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #777;
-  margin-bottom: 30px;
-}
-
-.auth-card h2 {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 15px;
-  font-family: Arial, sans-serif;
-}
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-form button {
-  padding: 13px;
-  background: #5546a5;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-}
-
-form button:hover {
-  background: #423582;
-}
-
-.message {
-  text-align: center;
-  color: #5546a5;
-  margin-top: 15px;
-}
-
-.switch {
-  text-align: center;
-  margin-top: 25px;
-  color: #666;
-}
-
-.switch-button {
-  border: none;
-  background: none;
-  color: #5546a5;
-  font-weight: bold;
-  margin-left: 5px;
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #263247;
 }
 
 .dashboard {
-  min-height: 100vh;
+    min-height: 100vh;
+    width: 100%;
 }
 
+/* Dashboard Header */
 .dashboard-header {
-  background: white;
-  padding: 20px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    background-color: #172b4d;
+    color: white;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .dashboard-header h1 {
-  color: #5546a5;
-  margin: 0;
+    margin: 0 0 5px;
+    font-size: 28px;
 }
 
 .dashboard-header p {
-  margin-bottom: 0;
-  color: #777;
+    margin: 5px 0;
+    color: #dce5f2;
 }
 
-.logout-button {
-  padding: 10px 18px;
-  background: #5546a5;
-  color: white;
-  border: none;
-  border-radius: 6px;
-}
-
+/* Main Content */
 .dashboard-content {
-  max-width: 850px;
-  margin: 30px auto;
-  padding: 0 20px;
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
 }
 
+/* Cards */
 .advice-card,
 .rating-card,
 .ratings-list {
-  background: white;
-  padding: 25px;
-  margin-bottom: 25px;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-}
-
-.advice-card {
-  border-left: 5px solid #5546a5;
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
 
 .advice-card h2,
 .rating-card h2,
 .ratings-list h2 {
-  margin-top: 0;
-  color: #5546a5;
+    color: #172b4d;
+    margin-top: 0;
 }
 
-.rating-card label {
-  font-weight: bold;
-  margin-top: 5px;
+/* Forms */
+.rating-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    font-size: 15px;
+    background-color: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #3478d4;
+    box-shadow: 0 0 0 2px rgba(52, 120, 212, 0.12);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Buttons */
+button {
+    background-color: #3478d4;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #245da9;
+}
+
+.logout-button {
+    background-color: #e05252;
+}
+
+.logout-button:hover {
+    background-color: #bd3737;
+}
+
+.cancel-button {
+    background-color: #737e8c;
+}
+
+/* Rating Cards */
 .rating-item {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 15px;
-  margin-top: 15px;
+    background-color: #f7f9fc;
+    border: 1px solid #e5eaf1;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 9px;
 }
 
 .rating-item h3 {
-  margin-top: 0;
+    color: #245da9;
+    margin-top: 0;
+}
+
+.rating-item p {
+    line-height: 1.5;
+}
+
+.rating-date {
+    color: #7b8797;
+    font-size: 13px;
+    margin-top: 15px;
 }
 
 .rating-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
 }
 
-.rating-actions button,
-.cancel-button {
-  padding: 9px 16px;
-  border: none;
-  border-radius: 6px;
-  background: #5546a5;
-  color: white;
+/* Messages */
+.message {
+    padding: 12px;
+    background-color: #e8f1ff;
+    color: #245da9;
+    border-radius: 7px;
 }
 
-.rating-actions button:hover {
-  background: #423582;
-}
-
-.cancel-button {
-  background: #777;
-}
-
-.cancel-button:hover {
-  background: #555;
-}
-
-@media (max-width: 600px) {
-  .dashboard-header {
-    padding: 15px 20px;
-  }
-
-  .dashboard-content {
-    margin-top: 20px;
-  }
-
-  .auth-card {
-    padding: 25px 20px;
-  }
-
-  .advice-card,
-  .rating-card,
-  .ratings-list {
+/* Login and Registration */
+.auth-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     padding: 20px;
-  }
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h1 {
+    color: #172b4d;
+    text-align: center;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Smaller Screens */
+@media (max-width: 600px) {
+    .dashboard-header {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-content {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .advice-card,
+    .rating-card,
+    .ratings-list {
+        padding: 18px;
+    }
+
+    .rating-actions {
+        flex-direction: column;
+    }
 }

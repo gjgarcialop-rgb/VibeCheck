@@ -3,35 +3,45 @@ import { useEffect, useState } from 'react';
 
 function TeacherDashboard({ currentUser, onLogout }) {
     const [ratings, setRatings] = useState([]);
+    const [classes, setClasses] = useState([]);
+    const [selectedClass, setSelectedClass] = useState('all');
     const [message, setMessage] = useState('');
 
     useEffect(() => {
-        loadRatings();
+        loadDashboard();
     }, []);
 
-    async function loadRatings() {
+    async function loadDashboard() {
         try {
-            const response = await fetch(
-                'http://localhost:3000/api/ratings',
-                {
+            const [ratingResponse, classResponse] = await Promise.all([
+                fetch('http://localhost:3000/api/teacher/ratings', {
                     headers: {
                         Authorization: `Bearer ${currentUser.token}`
                     }
-                }
-            );
+                }),
+                fetch('http://localhost:3000/api/classes')
+            ]);
 
-            const data = await response.json();
+            const ratingData = await ratingResponse.json();
+            const classData = await classResponse.json();
 
-            if (!response.ok) {
-                setMessage(data.error || 'Could not load classroom feedback');
+            if (!ratingResponse.ok || !classResponse.ok) {
+                setMessage('Could not load classroom information');
                 return;
             }
 
-            setRatings(data);
+            setRatings(ratingData);
+            setClasses(classData);
         } catch (error) {
             setMessage('Could not connect to the server');
         }
     }
+
+    const filteredRatings = selectedClass === 'all'
+        ? ratings
+        : ratings.filter(
+            (rating) => String(rating.class_id) === selectedClass
+        );
 
     return (
         <div className="dashboard">
@@ -50,26 +60,36 @@ function TeacherDashboard({ currentUser, onLogout }) {
             <main className="dashboard-content">
                 <section className="ratings-list">
                     <h2>Classroom Feedback</h2>
-                    <p>View ratings and feedback submitted by students.</p>
+                    <p>View student ratings and feedback.</p>
 
-                    {ratings.length === 0 ? (
-                        <p>No classroom feedback available yet.</p>
+                    <label htmlFor="teacher-class-filter">
+                        Filter by Class
+                    </label>
+
+                    <select
+                        id="teacher-class-filter"
+                        value={selectedClass}
+                        onChange={(e) => setSelectedClass(e.target.value)}
+                    >
+                        <option value="all">All Classes</option>
+
+                        {classes.map((item) => (
+                            <option key={item.id} value={String(item.id)}>
+                                {item.class_name}
+                            </option>
+                        ))}
+                    </select>
+
+                    {filteredRatings.length === 0 ? (
+                        <p>No feedback available for this class.</p>
                     ) : (
-                        ratings.map((rating) => (
+                        filteredRatings.map((rating) => (
                             <div className="rating-item" key={rating.id}>
                                 <h3>{rating.class_name}</h3>
 
-                                <p>
-                                    Lesson Rating: {rating.lesson_rating}/5
-                                </p>
-
-                                <p>
-                                    Engagement Rating: {rating.engagement_rating}/5
-                                </p>
-
-                                <p>
-                                    Overall Rating: {rating.overall_rating}/5
-                                </p>
+                                <p>Lesson Rating: {rating.lesson_rating}/5</p>
+                                <p>Engagement Rating: {rating.engagement_rating}/5</p>
+                                <p>Overall Rating: {rating.overall_rating}/5</p>
 
                                 {rating.feedback && (
                                     <p>{rating.feedback}</p>
