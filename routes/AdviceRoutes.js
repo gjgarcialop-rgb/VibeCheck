@@ -3,6 +3,6 @@ const router = express.Router();
 
 const AdviceController = require('../controllers/AdviceController');
 
-router.get('/', AdviceController.getAdvices);
+router.get('/', AdviceController.getAdvice);
 
 module.exports = router;

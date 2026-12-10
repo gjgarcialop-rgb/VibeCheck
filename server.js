@@ -11,14 +11,16 @@ app.use(cors({
 app.use(express.json());
 
 const AuthRoutes = require('./routes/AuthRoutes');
-const ClassRoutes = require('./routes/ClassRoutes');
-const RatingRoutes = require('./routes/RatingRoutes');
-const AdviceRoutes = require('./routes/AdviceRoutes');
+const classRoutes = require('./routes/ClassRoutes');
+const ratingRoutes = require('./routes/RatingRoutes');
+const adviceRoutes = require('./routes/AdviceRoutes');
+const teacherRoutes = require('./routes/TeacherRoutes');
 
 app.use('/api/auth', AuthRoutes);
-app.use('/api/classes', ClassRoutes);
-app.use('/api/ratings', RatingRoutes);
-app.use('/api/advices', AdviceRoutes);
+app.use('/api/classes', classRoutes);
+app.use('/api/ratings', ratingRoutes);
+app.use('/api/advice', adviceRoutes);
+app.use('/api/teacher', teacherRoutes);
 
 app.get('/', (req, res) => {
     res.send('VibeCheck API is running');

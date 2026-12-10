@@ -15,6 +15,8 @@ function Dashboard({ currentUser, onLogout }) {
     const [feedback, setFeedback] = useState('');
     const [editingId, setEditingId] = useState(null);
 
+    const [selectedClass, setSelectedClass] = useState('all');
+
     useEffect(() => {
         loadDashboard();
     }, []);
@@ -150,6 +152,12 @@ function Dashboard({ currentUser, onLogout }) {
         }
     }
 
+    const filteredRatings = selectedClass === 'all'
+        ? ratings
+        : ratings.filter(
+            (rating) => String(rating.class_id) === selectedClass
+        );
+
     return (
         <div className="dashboard">
             <header className="dashboard-header">
@@ -242,10 +250,28 @@ function Dashboard({ currentUser, onLogout }) {
                 <section className="ratings-list">
                     <h2>Classroom Feedback</h2>
 
-                    {ratings.length === 0 ? (
-                        <p>No ratings have been submitted yet.</p>
+                    <label htmlFor="class-filter">
+                        Filter by Class
+                    </label>
+
+                    <select
+                        id="class-filter"
+                        value={selectedClass}
+                        onChange={(e) => setSelectedClass(e.target.value)}
+                    >
+                        <option value="all">All Classes</option>
+
+                        {classes.map((item) => (
+                            <option key={item.id} value={String(item.id)}>
+                                {item.class_name}
+                            </option>
+                        ))}
+                    </select>
+
+                    {filteredRatings.length === 0 ? (
+                        <p>No ratings have been submitted for this class yet.</p>
                     ) : (
-                        ratings.map((rating) => (
+                        filteredRatings.map((rating) => (
                             <div className="rating-item" key={rating.id}>
                                 <h3>{rating.class_name}</h3>
                                 <p>Lesson: {rating.lesson_rating}/5</p>
@@ -255,6 +281,9 @@ function Dashboard({ currentUser, onLogout }) {
                                 {rating.feedback && (
                                     <p>{rating.feedback}</p>
                                 )}
+                                <p className="rating-date">
+                                    Posted {new Date(rating.created_at).toLocaleString()}
+                                </p>
 
                                 {rating.is_own && (
                                     <div className="rating-actions">

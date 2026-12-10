@@ -7,11 +7,14 @@ async function getRatings(req, res) {
 
         res.status(200).json(ratings);
     } catch (error) {
+        console.error('Get ratings error:', error);
+
         res.status(500).json({
             error: 'Failed to retrieve ratings'
         });
     }
 }
+
 
 async function createRating(req, res) {
     try {
@@ -21,8 +24,7 @@ async function createRating(req, res) {
             !classId ||
             !Number.isInteger(Number(classId)) ||
             ![lesson, engagement, overall].every(
-                (value) =>
-                    Number.isInteger(Number(value)) &&
+                (value) => Number.isInteger(Number(value)) &&
                     Number(value) >= 1 &&
                     Number(value) <= 5
             )
@@ -43,6 +45,14 @@ async function createRating(req, res) {
 
         res.status(201).json(rating);
     } catch (error) {
+        if (error.code === '23505') {
+            return res.status(409).json({
+                error: 'You have already rated this class. You can edit your existing rating instead.'
+            });
+        }
+
+        console.error('Create rating error:', error);
+
         res.status(500).json({
             error: 'Failed to create rating'
         });

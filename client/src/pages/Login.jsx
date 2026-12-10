@@ -6,6 +6,7 @@ function Login({ onLogin }) {
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [role, setRole] = useState('student');
     const [message, setMessage] = useState('');
 
     async function handleSubmit(event) {
@@ -13,24 +14,21 @@ function Login({ onLogin }) {
         setMessage('');
 
         const endpoint = isRegistering
-            ? '/api/auth/register'
-            : '/api/auth/login';
+            ? 'http://localhost:3000/api/auth/register'
+            : 'http://localhost:3000/api/auth/login';
 
         const body = isRegistering
-            ? { username, email, password }
+            ? { username, email, password, role }
             : { email, password };
 
         try {
-            const response = await fetch(
-                `http://localhost:3000${endpoint}`,
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(body)
-                }
-            );
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
 
             const data = await response.json();
 
@@ -55,40 +53,48 @@ function Login({ onLogin }) {
     }
 
     return (
-        <div className="app">
-            <div className="auth-card">
+        <main className="auth-container">
+            <section className="auth-card">
                 <h1>VibeCheck</h1>
-
-                <p className="subtitle">
-                    Your classroom experience matters.
-                </p>
-
-                <h2>
-                    {isRegistering ? 'Create Account' : 'Welcome Back'}
-                </h2>
+                <h2>{isRegistering ? 'Create Account' : 'Welcome Back'}</h2>
 
                 <form onSubmit={handleSubmit}>
                     {isRegistering && (
-                        <input
-                            type="text"
-                            placeholder="Username"
-                            value={username}
-                            onChange={(e) => setUsername(e.target.value)}
-                            required
-                        />
+                        <>
+                            <label htmlFor="username">Username</label>
+                            <input
+                                id="username"
+                                type="text"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                required
+                            />
+
+                            <label htmlFor="role">Account Type</label>
+                            <select
+                                id="role"
+                                value={role}
+                                onChange={(e) => setRole(e.target.value)}
+                            >
+                                <option value="student">Student</option>
+                                <option value="teacher">Teacher</option>
+                            </select>
+                        </>
                     )}
 
+                    <label htmlFor="email">Email</label>
                     <input
+                        id="email"
                         type="email"
-                        placeholder="Email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
                     />
 
+                    <label htmlFor="password">Password</label>
                     <input
+                        id="password"
                         type="password"
-                        placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
@@ -101,24 +107,23 @@ function Login({ onLogin }) {
 
                 {message && <p className="message">{message}</p>}
 
-                <p className="switch">
+                <p>
                     {isRegistering
                         ? 'Already have an account?'
                         : "Don't have an account?"}
-
-                    <button
-                        type="button"
-                        className="switch-button"
-                        onClick={() => {
-                            setIsRegistering(!isRegistering);
-                            setMessage('');
-                        }}
-                    >
-                        {isRegistering ? 'Login' : 'Register'}
-                    </button>
                 </p>
-            </div>
-        </div>
+
+                <button
+                    type="button"
+                    onClick={() => {
+                        setIsRegistering(!isRegistering);
+                        setMessage('');
+                    }}
+                >
+                    {isRegistering ? 'Login' : 'Create Account'}
+                </button>
+            </section>
+        </main>
     );
 }
 

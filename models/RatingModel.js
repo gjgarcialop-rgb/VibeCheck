@@ -1,11 +1,12 @@
 const pool = require('../config/database');
 
 async function createRating(userId, classId, lesson, engagement, overall, feedback) {
- const result = await pool.query(
+    const result = await pool.query(
         `INSERT INTO ratings
          (user_id, class_id, lesson_rating, engagement_rating, overall_rating, feedback)
          VALUES ($1, $2, $3, $4, $5, $6)
-         RETURNING id, class_id, lesson_rating, engagement_rating, overall_rating, feedback, created_at`,
+         RETURNING id, class_id, lesson_rating, engagement_rating,
+                   overall_rating, feedback, created_at`,
         [userId, classId, lesson, engagement, overall, feedback]
     );
 
@@ -14,7 +15,7 @@ async function createRating(userId, classId, lesson, engagement, overall, feedba
 
 async function getAllRatings(userId) {
     const result = await pool.query(
-    `SELECT
+        `SELECT
             ratings.id,
             ratings.class_id,
             ratings.lesson_rating,
@@ -23,11 +24,11 @@ async function getAllRatings(userId) {
             ratings.feedback,
             ratings.created_at,
             classes.class_name,
-            (ratings.user_id = $1) AS is_own 
+            (ratings.user_id = $1) AS is_own
          FROM ratings
          JOIN classes ON ratings.class_id = classes.id
-         ORDER BY ratings.created_at DESC`
-         [userId]
+         ORDER BY ratings.created_at DESC`,
+        [userId]
     );
 
     return result.rows;
@@ -41,18 +42,19 @@ async function updateRating(id, userId, lesson, engagement, overall, feedback) {
              overall_rating = $3,
              feedback = $4
          WHERE id = $5 AND user_id = $6
-         RETURNING id, class_id, lesson_rating, engagement_rating, overall_rating, feedback, created_at`,
+         RETURNING id, class_id, lesson_rating, engagement_rating,
+                   overall_rating, feedback, created_at`,
         [lesson, engagement, overall, feedback, id, userId]
-    )
-    return result.rows[0];
+    );
 
+    return result.rows[0];
 }
 
 async function deleteRating(id, userId) {
     const result = await pool.query(
         `DELETE FROM ratings
          WHERE id = $1 AND user_id = $2
-         RETURNING *`,
+         RETURNING id`,
         [id, userId]
     );
 
@@ -64,4 +66,4 @@ module.exports = {
     getAllRatings,
     updateRating,
     deleteRating
-}
+};

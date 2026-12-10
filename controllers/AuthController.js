@@ -32,7 +32,15 @@ async function verifyPassword(password, storedPassword) {
 
 async function register(req, res) {
     try {
-        const { username, email, password } = req.body;
+        const { username, email, password, role } = req.body;
+
+        const accountRole = role || 'student';
+
+        if (!['student', 'teacher'].includes(accountRole)) {
+            return res.status(400).json({
+                error: 'Invalid account role'
+            });
+        }
 
         if (!username || !email || !password) {
             return res.status(400).json({
@@ -55,7 +63,8 @@ async function register(req, res) {
         const user = await UserModel.createUser(
             username.trim(),
             email.trim().toLowerCase(),
-            passwordHash
+            passwordHash,
+            accountRole
         );
 
         res.status(201).json(user);
@@ -122,7 +131,8 @@ async function login(req, res) {
             user: {
                 id: user.id,
                 username: user.username,
-                email: user.email
+                email: user.email,
+                role: user.role
             }
         });
     } catch (error) {

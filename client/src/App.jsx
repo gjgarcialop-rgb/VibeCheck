@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import './App.css';
+import TeacherDashboard from './pages/TeacherDashboard';
 
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -22,17 +23,24 @@ function App() {
     setCurrentUser(null);
   }
 
+  if (!currentUser) {
+    return <Login onLogin={setCurrentUser} />;
+  }
+
+  if (currentUser.role === 'teacher') {
+    return (
+      <TeacherDashboard
+        currentUser={currentUser}
+        onLogout={logout}
+      />
+    );
+  }
+
   return (
-    <>
-      {currentUser ? (
-        <Dashboard
-          currentUser={currentUser}
-          onLogout={logout}
-        />
-      ) : (
-        <Login onLogin={setCurrentUser} />
-      )}
-    </>
+    <Dashboard
+      currentUser={currentUser}
+      onLogout={logout}
+    />
   );
 }
 
