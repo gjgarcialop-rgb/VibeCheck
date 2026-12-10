@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from 'react';
+import { API_URL } from '../api';
 
 // Teacher view for reviewing student feedback across classes.
 function TeacherDashboard({ currentUser, onLogout }) {
@@ -16,12 +16,12 @@ function TeacherDashboard({ currentUser, onLogout }) {
     async function loadDashboard() {
         try {
             const [ratingResponse, classResponse] = await Promise.all([
-                fetch('http://localhost:3000/api/teacher/ratings', {
+                fetch(`${API_URL}/api/teacher/ratings`, {
                     headers: {
                         Authorization: `Bearer ${currentUser.token}`
                     }
                 }),
-                fetch('http://localhost:3000/api/classes')
+                fetch(`${API_URL}/api/classes`)
             ]);
 
             const ratingData = await ratingResponse.json();

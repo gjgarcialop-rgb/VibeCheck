@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { API_URL } from '../api';
 
 // Handles account creation and sign-in, then passes the logged-in user to App.
 function Login({ onLogin }) {
@@ -16,8 +17,8 @@ function Login({ onLogin }) {
         setMessage('');
 
         const endpoint = isRegistering
-            ? 'http://localhost:3000/api/auth/register'
-            : 'http://localhost:3000/api/auth/login';
+            ? `${API_URL}/api/auth/register`
+            : `${API_URL}/api/auth/login`;
 
         const body = isRegistering
             ? { username, email, password, role }

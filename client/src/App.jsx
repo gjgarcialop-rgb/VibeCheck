@@ -4,13 +4,14 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
 import './App.css';
+import { API_URL } from './api';
 
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
 
   async function logout() {
     try {
-      await fetch('http://localhost:3000/api/auth/logout', {
+      await fetch(`${API_URL}/api/auth/logout`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${currentUser.token}`

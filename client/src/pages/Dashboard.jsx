@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import RatingSelect from '../components/RatingSelect';
+import { API_URL } from '../api';
 
 // Student dashboard for submitting ratings and managing the student's feedback.
 function Dashboard({ currentUser, onLogout }) {
@@ -36,11 +37,11 @@ function Dashboard({ currentUser, onLogout }) {
         try {
             const [classResponse, ratingResponse, adviceResponse] =
                 await Promise.all([
-                    fetch('http://localhost:3000/api/classes'),
-                    fetch('http://localhost:3000/api/ratings', {
+                    fetch(`${API_URL}/api/classes`),
+                    fetch(`${API_URL}/api/ratings`, {
                         headers: getAuthHeaders()
                     }),
-                    fetch('http://localhost:3000/api/advice')
+                    fetch(`${API_URL}/api/advice`)
                 ]);
 
             if (!classResponse.ok || !ratingResponse.ok || !adviceResponse.ok) {
@@ -78,8 +79,8 @@ function Dashboard({ currentUser, onLogout }) {
         const isEditing = editingId !== null;
 
         const endpoint = isEditing
-            ? `http://localhost:3000/api/ratings/${editingId}`
-            : 'http://localhost:3000/api/ratings';
+            ? `${API_URL}/api/ratings/${editingId}`
+            : `${API_URL}/api/ratings`;
 
         try {
             const response = await fetch(endpoint, {
@@ -139,7 +140,7 @@ function Dashboard({ currentUser, onLogout }) {
 
         try {
             const response = await fetch(
-                `http://localhost:3000/api/ratings/${id}`,
+                `${API_URL}/api/ratings/${id}`,
                 {
                     method: 'DELETE',
                     headers: getAuthHeaders()
