@@ -6,7 +6,7 @@ const app = express();
 
 // Allow browser requests from the Vite frontend and parse JSON request bodies.
 app.use(cors({
-        origin: 'http://localhost:5173'
+    origin: process.env.CLIENT_URL || 'http://localhost:5173'
 }));
 
 app.use(express.json());
