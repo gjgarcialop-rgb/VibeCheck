@@ -1,5 +1,6 @@
 const pool = require('../config/database');
 
+// Save the hashed token and expiry time for a logged-in user.
 async function createSession(userId, tokenHash, expiresAt) {
     await pool.query(
        `INSERT INTO sessions (user_id, token_hash, expires_at)
@@ -8,6 +9,7 @@ async function createSession(userId, tokenHash, expiresAt) {
     );
 }
 
+// Find an active session and return the user's identity and role.
 async function getSession(tokenHash) {
     const result = await pool.query(
         `SELECT users.id, users.username, users.email, users.role
@@ -20,6 +22,7 @@ async function getSession(tokenHash) {
     return result.rows[0];
 }
 
+// Remove a session when its user logs out.
 async function deleteSession(tokenHash) {
     await pool.query(
         `DELETE FROM sessions WHERE token_hash = $1`,

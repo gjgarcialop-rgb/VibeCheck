@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import RatingSelect from '../components/RatingSelect';
 
+// Student dashboard for submitting ratings and managing the student's feedback.
 function Dashboard({ currentUser, onLogout }) {
     const [classes, setClasses] = useState([]);
     const [ratings, setRatings] = useState([]);
@@ -17,10 +18,12 @@ function Dashboard({ currentUser, onLogout }) {
 
     const [selectedClass, setSelectedClass] = useState('all');
 
+    // Load the dashboard's initial data after the page appears.
     useEffect(() => {
         loadDashboard();
     }, []);
 
+    // Attach the signed-in user's session token to protected API requests.
     function getAuthHeaders() {
         return {
             'Content-Type': 'application/json',
@@ -28,6 +31,7 @@ function Dashboard({ currentUser, onLogout }) {
         };
     }
 
+    // Fetch classes, ratings, and daily advice at the same time.
     async function loadDashboard() {
         try {
             const [classResponse, ratingResponse, adviceResponse] =
@@ -56,6 +60,7 @@ function Dashboard({ currentUser, onLogout }) {
         }
     }
 
+    // Clear the form after saving or cancelling an edit.
     function resetRatingForm() {
         setEditingId(null);
         setClassId('');
@@ -65,6 +70,7 @@ function Dashboard({ currentUser, onLogout }) {
         setFeedback('');
     }
 
+    // Use POST for a new rating and PUT when editing an existing one.
     async function submitRating(event) {
         event.preventDefault();
         setMessage('');
@@ -108,6 +114,7 @@ function Dashboard({ currentUser, onLogout }) {
         }
     }
 
+    // Copy a selected rating into the form so it can be changed.
     function editRating(rating) {
         setEditingId(rating.id);
         setClassId(String(rating.class_id));
@@ -122,6 +129,7 @@ function Dashboard({ currentUser, onLogout }) {
         });
     }
 
+    // Ask before permanently removing a rating from the database.
     async function deleteRating(id) {
         const confirmed = window.confirm(
             'Are you sure you want to delete this rating?'
@@ -152,6 +160,7 @@ function Dashboard({ currentUser, onLogout }) {
         }
     }
 
+    // Filter the loaded ratings locally when the class selection changes.
     const filteredRatings = selectedClass === 'all'
         ? ratings
         : ratings.filter(

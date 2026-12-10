@@ -1,4 +1,4 @@
-
+// Reusable 1-to-5 dropdown used for each student rating category.
 function RatingSelect({ label, value, onChange, id }) {
     return (
         <>

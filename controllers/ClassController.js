@@ -1,5 +1,7 @@
+// get all classes for students to select when submitting a rating.
 const ClassModel = require('../models/ClassModel');
 
+// Return the classes that students can select when submitting a rating.
 async function getClasses(req,res) {
     try {
         const classes = await ClassModel.getAllClasses();

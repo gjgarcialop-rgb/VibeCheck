@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 
+// Handles account creation and sign-in, then passes the logged-in user to App.
 function Login({ onLogin }) {
     const [isRegistering, setIsRegistering] = useState(false);
     const [username, setUsername] = useState('');
@@ -9,6 +10,7 @@ function Login({ onLogin }) {
     const [role, setRole] = useState('student');
     const [message, setMessage] = useState('');
 
+    // Send the form data to the matching authentication endpoint.
     async function handleSubmit(event) {
         event.preventDefault();
         setMessage('');
@@ -42,6 +44,7 @@ function Login({ onLogin }) {
                 setIsRegistering(false);
                 setPassword('');
             } else {
+                // Keep the session token with the user for authenticated requests.
                 onLogin({
                     ...data.user,
                     token: data.token

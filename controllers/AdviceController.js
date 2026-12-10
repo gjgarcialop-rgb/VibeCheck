@@ -1,4 +1,4 @@
-
+// Get a short advice message from the external Advice Slip service.
 async function getAdvice(req, res) {
     try {
         const response = await fetch(

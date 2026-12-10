@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 
+// Teacher view for reviewing student feedback across classes.
 function TeacherDashboard({ currentUser, onLogout }) {
     const [ratings, setRatings] = useState([]);
     const [classes, setClasses] = useState([]);
@@ -11,6 +12,7 @@ function TeacherDashboard({ currentUser, onLogout }) {
         loadDashboard();
     }, []);
 
+    // Load feedback from the teacher-only route and the available class list.
     async function loadDashboard() {
         try {
             const [ratingResponse, classResponse] = await Promise.all([
@@ -37,6 +39,7 @@ function TeacherDashboard({ currentUser, onLogout }) {
         }
     }
 
+    // Filter feedback without making another server request.
     const filteredRatings = selectedClass === 'all'
         ? ratings
         : ratings.filter(

@@ -1,6 +1,7 @@
-
+// Handle user ratings for classes
 const RatingModel = require('../models/RatingModel');
 
+// Read ratings for the signed-in user or teacher request.
 async function getRatings(req, res) {
     try {
         const ratings = await RatingModel.getAllRatings(req.user.id);
@@ -15,11 +16,12 @@ async function getRatings(req, res) {
     }
 }
 
-
+// Create a new rating for a class.
 async function createRating(req, res) {
     try {
         const { classId, lesson, engagement, overall, feedback } = req.body;
 
+        // Reject missing classes and scores outside the 1-to-5 range.
         if (
             !classId ||
             !Number.isInteger(Number(classId)) ||
@@ -59,6 +61,7 @@ async function createRating(req, res) {
     }
 }
 
+// Update an existing rating for a class.
 async function updateRating(req, res) {
     try {
         const { lesson, engagement, overall, feedback } = req.body;
@@ -76,6 +79,7 @@ async function updateRating(req, res) {
             });
         }
 
+        // The model checks ownership so users can only change their own rating.
         const rating = await RatingModel.updateRating(
             req.params.id,
             req.user.id,
@@ -99,8 +103,10 @@ async function updateRating(req, res) {
     }
 }
 
+// Delete an existing rating for a class.
 async function deleteRating(req, res) {
     try {
+        // The model deletes only a rating owned by the signed-in user.
         const rating = await RatingModel.deleteRating(
             req.params.id,
             req.user.id

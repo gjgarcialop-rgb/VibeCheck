@@ -4,6 +4,7 @@ const router = express.Router();
 const RatingController = require('../controllers/RatingController');
 const authMiddleware = require('../middlewares/authMiddleware');
 
+// Require a valid session for every rating operation in this router.
 router.use(authMiddleware);
 
 router.get('/', RatingController.getRatings);

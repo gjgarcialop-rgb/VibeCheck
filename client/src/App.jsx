@@ -5,9 +5,11 @@ import Dashboard from './pages/Dashboard';
 import './App.css';
 import TeacherDashboard from './pages/TeacherDashboard';
 
+// Keeps the signed-in user and shows the dashboard that matches their role.
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
 
+  // End the server session, then return to the login screen.
   async function logout() {
     try {
       await fetch('http://localhost:3000/api/auth/logout', {
@@ -27,6 +29,7 @@ function App() {
     return <Login onLogin={setCurrentUser} />;
   }
 
+  // Teachers review class feedback; students submit and manage their ratings.
   if (currentUser.role === 'teacher') {
     return (
       <TeacherDashboard

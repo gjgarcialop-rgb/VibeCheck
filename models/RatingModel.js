@@ -1,5 +1,6 @@
 const pool = require('../config/database');
 
+// Save a student's ratings and optional written feedback.
 async function createRating(userId, classId, lesson, engagement, overall, feedback) {
     const result = await pool.query(
         `INSERT INTO ratings
@@ -13,6 +14,7 @@ async function createRating(userId, classId, lesson, engagement, overall, feedba
     return result.rows[0];
 }
 
+// Return ratings with class names; is_own controls student edit buttons.
 async function getAllRatings(userId) {
     const result = await pool.query(
         `SELECT
@@ -34,6 +36,7 @@ async function getAllRatings(userId) {
     return result.rows;
 }
 
+// Update only when both the rating ID and its owner match.
 async function updateRating(id, userId, lesson, engagement, overall, feedback) {
     const result = await pool.query(
         `UPDATE ratings
@@ -50,6 +53,7 @@ async function updateRating(id, userId, lesson, engagement, overall, feedback) {
     return result.rows[0];
 }
 
+// Delete only when the rating belongs to the requesting user.
 async function deleteRating(id, userId) {
     const result = await pool.query(
         `DELETE FROM ratings

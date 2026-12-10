@@ -1,4 +1,4 @@
-
+// Handle user authentication: registration, login, and logout.
 const UserModel = require('../models/UserModel');
 const SessionModel = require('../models/SessionModel');
 const crypto = require('crypto');
@@ -6,6 +6,8 @@ const { promisify } = require('util');
 
 const scrypt = promisify(crypto.scrypt);
 
+// Store a salted password hash instead of the original password.
+// This ensures that even if the database is compromised, the actual passwords remain secure.
 async function hashPassword(password) {
     const salt = crypto.randomBytes(16).toString('hex');
 
@@ -14,6 +16,7 @@ async function hashPassword(password) {
     return `${salt}:${hashedPassword.toString('hex')}`;
 }
 
+// Verify a user's password against the stored salted hash.
 async function verifyPassword(password, storedPassword) {
     const [salt, savedHash] = storedPassword.split(':');
 
@@ -34,6 +37,7 @@ async function register(req, res) {
     try {
         const { username, email, password, role } = req.body;
 
+        // New accounts are students by default unless a role was selected.
         const accountRole = role || 'student';
 
         if (!['student', 'teacher'].includes(accountRole)) {
@@ -76,7 +80,7 @@ async function register(req, res) {
         });
     }
 }
-
+// Handle user login and session creation.
 async function login(req, res) {
     try {
         const { email, password } = req.body;
@@ -108,6 +112,8 @@ async function login(req, res) {
             });
         }
 
+        // Creates a session token. This ensures that even if the database is compromised, 
+        // the actual token remains secure.
         const token = crypto.randomBytes(32).toString('hex');
 
         const tokenHash = crypto
@@ -144,6 +150,7 @@ async function login(req, res) {
     }
 }
 
+// Handle user logout and session deletion.
 async function logout(req, res) {
     try {
         await SessionModel.deleteSession(req.tokenHash);

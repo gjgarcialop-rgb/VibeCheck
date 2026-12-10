@@ -1,6 +1,8 @@
+// This middleware ensures that only authenticated users can access certain routes.
 const crypto = require('crypto');
 const SessionModel = require('../models/SessionModel');
 
+// Verify the Bearer token before allowing access to protected routes.
 async function authMiddleware(req, res, next) {
     const authorization = req.get('authorization');
     const token = authorization && authorization.startsWith('Bearer ')
@@ -14,6 +16,7 @@ async function authMiddleware(req, res, next) {
     }
 
     try {
+        // Look up the session using a hash, not the original token.
         const tokenHash = crypto
             .createHash('sha256')
             .update(token)
